@@ -102,6 +102,8 @@ export function Home() {
 
 The provider calls `init()` for you: it picks the saved language, then the browser language, then `defaultLanguage`, then the first one. Every component that uses `useLanguage()` or `<Trans>` re-renders when the language changes, and `<html lang>` is kept in sync.
 
+A complete, runnable example lives in [`docs/`](docs/).
+
 ## Recommended structure
 
 ```
