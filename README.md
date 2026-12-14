@@ -1,446 +1,299 @@
-<h1 align="center">🌐 LanguageController</h1>
+<h1 align="center">🌐 LanguageReact</h1>
 
 <p align="center">
-  <strong>A lightweight, dependency-free i18n controller for translating the DOM in Vanilla JS.</strong><br>
-  Drop in one script, add <code>data-lang</code> to your HTML and switch languages instantly.
+  <strong>Lightweight i18n for React.</strong><br>
+  One provider, one hook and a <code>&lt;Trans&gt;</code> component. No dependencies besides React.
 </p>
 
 <p align="center">
-  <a href="https://kaikdandrade.github.io/language-controller/"><strong>📖 Documentation & live demo</strong></a>
+  <a href="https://github.com/kaikdandrade/language-react/issues">Report a bug</a>
   ·
-  <a href="https://github.com/kaikdandrade/language-controller/issues">Report a bug</a>
-  ·
-  <a href="https://github.com/kaikdandrade/language-controller/issues">Request a feature</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/kaikdandrade/language-controller/releases"><img src="https://img.shields.io/github/v/release/kaikdandrade/language-controller" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/JavaScript-Vanilla-f7df1e" alt="Vanilla JS">
-  <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero dependencies">
-  <a href="https://www.jsdelivr.com/package/gh/kaikdandrade/language-controller"><img src="https://data.jsdelivr.com/v1/package/gh/kaikdandrade/language-controller/badge" alt="jsDelivr hits"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/kaikdandrade/language-controller" alt="MIT License"></a>
-  <a href="https://github.com/kaikdandrade/language-controller/stargazers"><img src="https://img.shields.io/github/stars/kaikdandrade/language-controller" alt="Stars"></a>
+  <a href="https://github.com/kaikdandrade/language-react/issues">Request a feature</a>
 </p>
 
 ---
 
 ## Table of contents
 
-- [Why LanguageController?](#why-languagecontroller)
-- [Features](#features)
+- [Why LanguageReact?](#why-languagereact)
 - [Installation](#installation)
 - [Quick start](#quick-start)
+- [Recommended structure](#recommended-structure)
 - [The dictionary](#the-dictionary)
 - [Configuration](#configuration)
 - [Guides](#guides)
-  - [Choosing the initial language](#choosing-the-initial-language)
-  - [Translating attributes](#translating-attributes)
+  - [Namespaces](#namespaces)
   - [Interpolation](#interpolation)
   - [Pluralization](#pluralization)
-  - [Fallback language](#fallback-language)
-  - [Loading languages on demand (JSON)](#loading-languages-on-demand-json)
-  - [Listening for language changes](#listening-for-language-changes)
+  - [Text with markup: `<Trans>`](#text-with-markup-trans)
+  - [Language selector](#language-selector)
+  - [Loading languages on demand](#loading-languages-on-demand)
   - [Formatting numbers, currencies and dates](#formatting-numbers-currencies-and-dates)
-  - [Dynamic content](#dynamic-content)
-  - [Building a language selector](#building-a-language-selector)
+  - [Outside components](#outside-components)
 - [API reference](#api-reference)
 - [TypeScript](#typescript)
 - [Security](#security)
-- [Browser support](#browser-support)
-- [Versioning](#versioning)
 - [Contributing](#contributing)
 - [License](#license)
 
-## Why LanguageController?
+## Why LanguageReact?
 
-Most i18n libraries are built for frameworks and bundlers. LanguageController is for everything else: static sites, landing pages, prototypes, server-rendered pages and small apps that just need to speak more than one language.
-
-- **One file, zero dependencies.** Add a `<script>` tag and you are done. No build step required.
-- **HTML first.** Mark elements with `data-lang` and the controller translates them for you.
-- **Built on web standards.** Pluralization and formatting use the browser's native `Intl` APIs.
-- **Safe by default.** Interpolated values are escaped, and missing keys never break your page.
-
-## Features
-
-| | |
-| :--- | :--- |
-| 🔄 **Live translation** | Translates every `data-lang` element and keeps `<html lang>` in sync. |
-| 🏷️ **Attributes** | Translates `placeholder`, `title`, `aria-label`, `alt` and any other attribute with `data-lang-attr`. |
-| 🧩 **Nested keys** | Organize texts in nested objects and reach them with paths like `buttons/save`. |
-| 💬 **Interpolation** | Insert values by name (`{name}`) or by position, from JavaScript or straight from HTML. |
-| 🔢 **Pluralization** | Picks the right form (`one`, `few`, `other`...) for each language with `Intl.PluralRules`. |
-| 🛟 **Fallback** | Missing keys are looked up in a fallback language, then shown as a visible warning. |
-| 🌍 **Detection & persistence** | Uses the visitor's browser language and remembers their choice in `localStorage`. |
-| 📦 **Lazy loading** | Keep each language in its own JSON file and download it only when needed. |
-| 📣 **Events** | React to language changes with `onChange()` or the `languagechange` DOM event. |
-| 💱 **Formatting** | Format numbers, currencies and dates in the active locale. |
-| 👀 **Dynamic content** | Translate content added later with `translate()` or the optional `MutationObserver`. |
-| 🔒 **XSS-safe** | Interpolated values are HTML-escaped automatically. |
-| 🟦 **TypeScript** | Ships with type definitions for autocomplete in your editor. |
+- **Small surface.** `LanguageProvider`, `useLanguage()` and `<Trans>` cover the whole app.
+- **Clean components.** Namespaces keep keys short: `t('title')` instead of `t('pages/home/hero/title')`.
+- **No HTML strings.** `<Trans>` maps tags in a translation to React components, so you never need `dangerouslySetInnerHTML`.
+- **Built on web standards.** Plurals and formatting use the native `Intl` APIs.
+- **Lazy by default.** Each language can be a dynamic `import()` or a JSON URL, loaded only when used.
 
 ## Installation
 
-### CDN (recommended)
-
-```html
-<!-- Latest 1.x: receives fixes and new features, never breaking changes -->
-<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/language-controller@1/LanguageController.js"></script>
-
-<!-- Or pin an exact version -->
-<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/language-controller@1.0.0/LanguageController.js"></script>
-```
-
-The script exposes a global `LanguageController` class.
-
-### Download
-
-Download [`LanguageController.js`](LanguageController.js) from the [latest release](https://github.com/kaikdandrade/language-controller/releases) and include it in your project:
-
-```html
-<script src="./LanguageController.js"></script>
-```
-
-### npm
-
 ```bash
-npm install language-controller
+npm install language-react
 ```
 
-```javascript
-// CommonJS
-const LanguageController = require('language-controller');
-
-// ES modules and bundlers
-import LanguageController from 'language-controller';
-```
-
-TypeScript types are included, so no `@types` package is needed.
-
-### CommonJS / bundlers
-
-```javascript
-const LanguageController = require('./LanguageController.js');
-```
+Requires React 18 or newer. Types are included.
 
 ## Quick start
 
-**1. Mark up your HTML** with the path of each text in the dictionary:
+```jsx
+// i18n.js
+import { LanguageReact } from 'language-react';
+import en from './locales/en.json';
 
-```html
-<h1 data-lang="title"></h1>
-<p data-lang="messages/welcome" data-lang-vars='{"name": "Ada"}'></p>
-<button data-lang="buttons/save"></button>
+export const i18n = new LanguageReact({
+  config: { fallbackLanguage: 'en', detectLanguage: true, persist: true },
+  languages: {
+    en,                                    // bundled
+    pt: () => import('./locales/pt.json'), // loaded on demand
+  },
+});
 ```
 
-**2. Create the controller** with your translations and activate a language:
+```jsx
+// main.jsx
+import { createRoot } from 'react-dom/client';
+import { LanguageProvider } from 'language-react';
+import { i18n } from './i18n';
+import App from './App';
 
-```html
-<script src="https://cdn.jsdelivr.net/gh/kaikdandrade/language-controller@1/LanguageController.js"></script>
-<script>
-  const i18n = new LanguageController({
-    languages: {
-      en: {
-        lang: 'en-US',
-        title: 'My App',
-        messages: { welcome: 'Welcome, {name}!' },
-        buttons: { save: 'Save' }
-      },
-      es: {
-        lang: 'es-ES',
-        title: 'Mi aplicación',
-        messages: { welcome: '¡Bienvenido, {name}!' },
-        buttons: { save: 'Guardar' }
-      }
-    }
-  });
-
-  i18n.setLanguage('en');
-</script>
+createRoot(document.getElementById('root')).render(
+  <LanguageProvider i18n={i18n} fallback={<p>Loading…</p>}>
+    <App />
+  </LanguageProvider>
+);
 ```
 
-**3. Switch languages** whenever you want — the whole page updates instantly:
+```jsx
+// Home.jsx
+import { useLanguage } from 'language-react';
 
-```javascript
-i18n.setLanguage('es');
+export function Home() {
+  const { t } = useLanguage('home');
+  return <h1>{t('title', { name: 'Ada' })}</h1>;
+}
 ```
+
+```json
+// locales/en.json
+{
+  "lang": "en-US",
+  "home": { "title": "Welcome, {name}!" }
+}
+```
+
+The provider calls `init()` for you: it picks the saved language, then the browser language, then `defaultLanguage`, then the first one. Every component that uses `useLanguage()` or `<Trans>` re-renders when the language changes, and `<html lang>` is kept in sync.
+
+## Recommended structure
+
+```
+src/
+├── i18n.js            ← creates the LanguageReact instance
+├── locales/
+│   ├── en.json        ← one file per language, one top-level key per screen/feature
+│   └── pt.json
+└── pages/
+    └── Home.jsx       ← useLanguage('home')
+```
+
+One top-level key per screen or feature becomes the component's namespace, so components only see short keys.
 
 ## The dictionary
 
-The object passed to the constructor has two properties:
+Each language is an object with a required `lang` (its locale, used for `<html lang>`, plurals and formatting) and any nested keys:
 
-- `languages` (**required**): one entry per language. Each entry is either a translation object or the URL of a JSON file.
-- `config` (optional): settings, described in [Configuration](#configuration).
-
-Every translation object **must** have a `lang` property with the language's HTML code (for example `en-US` or `pt-BR`). It is used for `<html lang>`, pluralization and formatting. Everything else is up to you — nest objects as deep as you like.
-
-```javascript
-const DICTIONARY = {
-  config: {
-    fallbackLanguage: 'en',
-    defaultLanguage: 'en',
-    detectLanguage: true,
-    persist: true
-  },
-  languages: {
-    en: {
-      lang: 'en-US',
-      title: 'My Application',
-      messages: {
-        welcome: 'Welcome, {name}!',
-        inbox: { zero: 'No messages', one: '{count} message', other: '{count} messages' }
-      },
-      buttons: { save: 'Save', cancel: 'Cancel' },
-      form: { email: 'Email address' }
-    },
-    pt: './i18n/pt.json',
-    es: './i18n/es.json'
+```json
+{
+  "lang": "en-US",
+  "home": {
+    "title": "Welcome, {name}!",
+    "inbox": { "zero": "No messages", "one": "{count} message", "other": "{count} messages" },
+    "help": "Read the <link>docs</link> or <b>contact us</b>."
   }
-};
+}
 ```
 
-> **Tip:** keep the same structure in every language. Keys missing in one language are looked up in `fallbackLanguage`.
+A language can also be a JSON URL (`'/locales/es.json'`) or a loader (`() => import('./es.json')`).
 
 ## Configuration
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `dataset` | `string` | `'lang'` | Name of the `data-*` attribute. `'i18n'` makes it `data-i18n`, `data-i18n-vars` and `data-i18n-attr`. |
-| `separator` | `string` | `'/'` | Separator used in key paths. |
 | `fallbackLanguage` | `string` | — | Language checked when a key is missing in the active one. |
-| `errorPlaceholder` | `string` | red warning | Text shown when a translation is missing everywhere. |
-| `defaultLanguage` | `string` | — | Initial language used by `init()`. |
-| `detectLanguage` | `boolean` | `false` | Makes `init()` try the browser language. |
-| `persist` | `boolean \| string` | `false` | `true` remembers the choice in `localStorage` under `languageController`. A string sets a custom key. |
-| `observe` | `boolean` | `false` | Automatically translates elements added to the page later. |
+| `defaultLanguage` | `string` | first language | Used by `init()` when nothing else matches. |
+| `detectLanguage` | `boolean` | `false` | `init()` tries the browser language. |
+| `persist` | `boolean \| string` | `false` | Saves the choice in `localStorage`. `true` uses the key `'language-react'`; a string sets the key. |
+| `separator` | `string` | `'/'` | Key separator (use `'.'` if you prefer `home.title`). |
+
+A missing key returns the key itself and logs one warning, so it is easy to spot.
 
 ## Guides
 
-### Choosing the initial language
+### Namespaces
 
-Call `init()` instead of `setLanguage()` to let the controller choose. It tries, in order:
+```jsx
+const { t } = useLanguage('checkout');
+t('title');           // 'checkout/title'
+t('summary/total');   // 'checkout/summary/total'
 
-1. The language saved in `localStorage` (when `persist` is on)
-2. The browser language (when `detectLanguage` is on)
-3. `defaultLanguage`
-4. The first language in the dictionary
-
-```javascript
-const i18n = new LanguageController({
-  config: { defaultLanguage: 'en', detectLanguage: true, persist: true },
-  languages: { /* ... */ }
-});
-
-i18n.init();
-```
-
-Browser detection matches both keys (`pt`) and `lang` values (`pt-BR`), and falls back to the base language — a visitor using `pt-PT` gets your `pt` translation.
-
-### Translating attributes
-
-Use `data-lang-attr` with `attribute:path` pairs separated by `;`. Values from `data-lang-vars` are available here too.
-
-```html
-<input type="email" data-lang-attr="placeholder:form/email; aria-label:form/email">
-<img src="logo.png" data-lang-attr="alt:images/logo">
-<button data-lang="buttons/save" data-lang-attr="title:buttons/saveHint"></button>
+const { t: tAll } = useLanguage();
+tAll('common/save');  // full key
 ```
 
 ### Interpolation
 
-Put `{placeholders}` in your texts and pass the values when translating.
-
-```javascript
-// Dictionary: welcome: 'Welcome, {name}! You have {count} new messages.'
-
-i18n.t('messages/welcome', { name: 'Ada', count: 3 }); // by name, any order
-i18n.t('copyright', [2026]);                           // by position
+```jsx
+t('greet', { name: 'Ada', count: 3 }); // by name: 'Hi {name}, you have {count} messages'
+t('copyright', [2026]);                // by position: '© {year}'
 ```
 
-From HTML, use `data-lang-vars` with JSON:
-
-```html
-<p data-lang="messages/welcome" data-lang-vars='{"name": "Ada", "count": 3}'></p>
-```
-
-Placeholders without a value are left as they are (`{name}`), so missing data is easy to spot.
+Values are inserted as plain text; React escapes them when rendering.
 
 ### Pluralization
 
-Use an object with [plural categories](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules) and pass `count`. The right form is chosen with `Intl.PluralRules` for the active language, so languages with complex rules (like Russian or Arabic) just work. `zero` is optional and used when `count` is `0`.
+Use an object with `Intl.PluralRules` categories (`zero`, `one`, `two`, `few`, `many`, `other`) and pass `count`. `zero` is optional and used when `count` is `0`.
 
-```javascript
-// Dictionary
-cart: { zero: 'Your cart is empty', one: '{count} item', other: '{count} items' }
-
-i18n.t('cart', { count: 0 }); // "Your cart is empty"
-i18n.t('cart', { count: 1 }); // "1 item"
-i18n.t('cart', { count: 5 }); // "5 items"
+```jsx
+// "cart": { "zero": "Your cart is empty", "one": "{count} item", "other": "{count} items" }
+t('cart', { count: 0 }); // "Your cart is empty"
+t('cart', { count: 5 }); // "5 items"
 ```
 
-```html
-<span data-lang="cart" data-lang-vars='{"count": 2}'></span>
+### Text with markup: `<Trans>`
+
+Write tags in the translation and map them to components:
+
+```jsx
+// "help": "Read the <link>docs</link>, {name}.<br/>We reply in <b>{hours} hours</b>."
+<Trans
+  k="home/help"
+  values={{ name: user.name, hours: 24 }}
+  components={{ link: <a href="/docs" /> }}
+/>
 ```
 
-### Fallback language
+- Tags can be nested, and `<br/>` style self-closing tags are supported.
+- Tags without a component render only their content.
+- Values are inserted after the tags are read, so user input can never create tags. Values can also be React elements.
+- Components used everywhere can be set once on the provider:
 
-When a key is missing in the active language, it is looked up in `fallbackLanguage`. If it is missing there too, `errorPlaceholder` is shown so the problem is visible instead of silent.
-
-```javascript
-new LanguageController({
-  config: { fallbackLanguage: 'en', errorPlaceholder: '⚠ missing translation' },
-  languages: { /* ... */ }
-});
+```jsx
+<LanguageProvider i18n={i18n} components={{ b: <strong />, br: <br /> }}>
 ```
 
-### Loading languages on demand (JSON)
+### Language selector
 
-Use a URL instead of an object and the language is downloaded the first time it is used. Already-loaded languages are switched instantly.
+```jsx
+const NAMES = { en: 'English', pt: 'Português' };
 
-```javascript
-const i18n = new LanguageController({
-  languages: {
-    en: { lang: 'en-US', title: 'My App' }, // bundled
-    pt: './i18n/pt.json',                   // downloaded on demand
-    es: './i18n/es.json'
-  }
-});
-
-await i18n.setLanguage('pt'); // resolves to true when loaded and applied
-```
-
-Each JSON file has the same shape as a language object, including `lang`:
-
-```json
-{
-  "lang": "pt-BR",
-  "title": "Meu App"
+function LanguageSelect() {
+  const { language, languages, setLanguage } = useLanguage();
+  return (
+    <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+      {languages.map((code) => <option key={code} value={code}>{NAMES[code] ?? code}</option>)}
+    </select>
+  );
 }
 ```
 
-You can also add languages later with `addLanguage('fr', './i18n/fr.json')`.
+### Loading languages on demand
 
-> JSON files are loaded with `fetch`, so open your page through a web server (not `file://`).
-
-### Listening for language changes
-
-```javascript
-const stop = i18n.onChange(({ language, previous, locale }) => {
-  console.log(`Switched from ${previous} to ${language} (${locale})`);
-});
-
-// Or with a DOM event
-document.addEventListener('languagechange', (event) => {
-  console.log(event.detail.language);
-});
-
-stop(); // removes the callback
+```js
+languages: {
+  en,                                    // bundled
+  pt: () => import('./locales/pt.json'), // separate chunk (Vite, webpack, Next.js)
+  es: '/locales/es.json',                // fetched from a URL
+}
 ```
+
+`setLanguage()` loads the language (and the fallback) before switching and returns `Promise<boolean>`. The screen keeps showing the current language until the new one is ready; languages already loaded switch immediately.
 
 ### Formatting numbers, currencies and dates
 
-All formatting uses the active language's `lang` value and accepts the standard `Intl` options.
-
-```javascript
-i18n.formatNumber(1234567.89);                 // "1,234,567.89" (en-US) · "1.234.567,89" (pt-BR)
-i18n.formatNumber(0.42, { style: 'percent' }); // "42%"
-i18n.formatCurrency(19.9, 'EUR');              // "€19.90" · "19,90 €" (es-ES)
-i18n.formatDate(new Date(), { dateStyle: 'long' });
+```jsx
+const { formatNumber, formatCurrency, formatDate } = useLanguage();
+formatNumber(1234567.89);               // "1,234,567.89" · "1.234.567,89" (pt-BR)
+formatCurrency(19.9, 'EUR');            // "€19.90"
+formatDate(new Date(), { dateStyle: 'long' });
 ```
 
-### Dynamic content
+### Outside components
 
-Elements added after a language is set can be translated in two ways:
+The instance works anywhere (services, stores, validation messages):
 
-```javascript
-// 1. Manually, for a specific container
-container.innerHTML = '<p data-lang="messages/welcome"></p>';
-i18n.translate(container);
+```js
+import { i18n } from './i18n';
 
-// 2. Automatically, for the whole page
-new LanguageController({ config: { observe: true }, languages: { /* ... */ } });
-```
-
-Call `destroy()` to stop observing and remove all callbacks.
-
-### Building a language selector
-
-```html
-<select id="language"></select>
-
-<script>
-  const select = document.getElementById('language');
-  const names = { en: 'English', pt: 'Português', es: 'Español' };
-
-  i18n.getLanguages().forEach((code) => select.add(new Option(names[code] ?? code, code)));
-
-  i18n.init().then(() => (select.value = i18n.getCurrentLanguage()));
-  select.addEventListener('change', () => i18n.setLanguage(select.value));
-</script>
+i18n.t('errors/required');
+const stop = i18n.onChange(({ language, previous, locale }) => { /* ... */ });
 ```
 
 ## API reference
 
-| Method | Returns | Description |
+### Components and hooks
+
+| Export | Description |
+| :--- | :--- |
+| `<LanguageProvider i18n fallback? components?>` | Provides the instance, calls `init()` when no language is active and renders `fallback` until the first language is ready. |
+| `useLanguage(namespace?)` | Returns `{ t, language, locale, languages, setLanguage, formatNumber, formatCurrency, formatDate, i18n }`. Re-renders on language change. |
+| `<Trans k values? components?>` | Translation with tags mapped to components. `k` is the full key. |
+
+### `LanguageReact`
+
+| Member | Returns | Description |
 | :--- | :--- | :--- |
-| `new LanguageController(dictionary)` | — | Creates a controller. Throws if `languages` is missing. |
-| `init()` | `Promise<boolean>` | Picks and activates the initial language (saved → browser → default → first). |
-| `setLanguage(code)` | `Promise<boolean>` | Activates a language, updates `<html lang>` and translates the page. Loaded languages apply immediately. |
-| `t(path, params?)` | `string` | Translated text. `params` is an object (by name) or array (by position); `count` selects plurals. |
-| `getTextLanguage(path, params?)` | `string` | Same as `t()`. |
-| `translate(container?)` | `void` | Translates `data-lang` and `data-lang-attr` elements inside a container (default: `document`). |
-| `addLanguage(code, source)` | `void` | Adds or replaces a language (object or JSON URL). |
-| `detectLanguage(preferred?)` | `string \| null` | Dictionary language that matches the browser (or the given list). |
-| `onChange(callback)` | `() => void` | Runs `callback({ language, previous, locale })` on every change. Returns an unsubscribe function. |
-| `formatNumber(value, options?)` | `string` | Formats a number in the active locale. |
-| `formatCurrency(value, currency, options?)` | `string` | Formats a currency value. |
-| `formatDate(date, options?)` | `string` | Formats a date. |
-| `isValidLanguage(code)` | `boolean` | Whether the language exists in the dictionary. |
-| `getCurrentLanguage()` | `string` | Active language code (e.g. `'en'`). |
-| `getSelectedLanguage()` | `string` | Alias of `getCurrentLanguage()`. |
-| `getCurrentLanguageHTML()` | `string` | Active HTML language code (e.g. `'en-US'`), or `''`. |
-| `getLanguages()` | `string[]` | All language codes. |
-| `getLanguagesHTML()` | `(string \| null)[]` | HTML code of each language (`null` if not loaded yet). |
-| `destroy()` | `void` | Stops the observer and removes callbacks. |
-| `LanguageController.VERSION` | `string` | Library version. |
+| `new LanguageReact({ languages, config? })` | — | Creates an instance. Throws if `languages` is missing. |
+| `init()` | `Promise<boolean>` | Activates the initial language (saved → browser → default → first). |
+| `setLanguage(code)` | `Promise<boolean>` | Loads (if needed) and activates a language. |
+| `addLanguage(code, source)` | `void` | Adds or replaces a language (object, URL or loader). |
+| `t(key, params?)` | `string` | Translated text. |
+| `detectLanguage(preferred?)` | `string \| null` | Language that matches the browser (or the given list). |
+| `onChange(callback)` | `() => void` | Calls `callback({ language, previous, locale })` on every change. Returns an unsubscribe function. |
+| `formatNumber` / `formatCurrency` / `formatDate` | `string` | `Intl` formatting in the active locale. |
+| `hasLanguage(code)` | `boolean` | Whether the language exists. |
+| `language` / `locale` / `languages` | — | Active code (`'en'`), active locale (`'en-US'`) and all codes. |
+| `LanguageReact.VERSION` | `string` | Library version. |
 
 ## TypeScript
 
-Type definitions are included in [`LanguageController.d.ts`](LanguageController.d.ts):
+Types are included. `values` and `components` of `<Trans>`, the provider props and the hook result are all typed.
 
-```typescript
-import LanguageController = require('./LanguageController');
+```ts
+import { LanguageReact, type Translations } from 'language-react';
 
-const dictionary: LanguageController.LanguageDictionary = {
-  languages: { en: { lang: 'en-US', title: 'My App' } }
-};
-
-const i18n = new LanguageController(dictionary);
+const en: Translations = { lang: 'en-US', home: { title: 'Hi {name}' } };
+export const i18n = new LanguageReact({ languages: { en } });
 ```
 
 ## Security
 
-- Values passed for interpolation (from `t()` or `data-lang-vars`) are **HTML-escaped**, so user input such as names cannot inject markup or scripts.
-- Texts written **in the dictionary** are inserted as HTML, which lets you use tags like `<br>` or `<strong>`. Only put trusted content in your dictionaries.
-- Attribute values are set with `setAttribute`, which never interprets HTML.
-
-## Browser support
-
-All modern browsers (Chrome, Edge, Firefox, Safari). The library uses private class fields, `Object.hasOwn` and `Intl`, so Internet Explorer is not supported. Tests run on Node.js 18+.
-
-## Versioning
-
-This project follows [Semantic Versioning](https://semver.org/). Use `@1` in the CDN URL to receive fixes and new features without breaking changes. See the [CHANGELOG](CHANGELOG.md) for what changed in each version.
+- `t()` returns plain text and React escapes it, so translations and values can never inject HTML.
+- `<Trans>` only turns tags into the components you pass; values are inserted after the tags are read and cannot create tags.
 
 ## Contributing
 
-Contributions are welcome! Bug reports, ideas, translations for the documentation and pull requests all help.
-
-1. Fork the repository.
-2. Create a branch: `git checkout -b feature/my-feature`.
-3. Make your changes and run the tests: `npm test` (Node.js 18+, no install needed).
-4. Update the [CHANGELOG](CHANGELOG.md) under **Unreleased**.
-5. Commit using [Conventional Commits](https://www.conventionalcommits.org/) (e.g. `feat: add ...`, `fix: ...`).
-6. Open a pull request.
+1. Fork the repository and create a branch: `git checkout -b feature/my-feature`.
+2. Run `npm install` and `npm test` (Node.js 18+).
+3. Update the [CHANGELOG](CHANGELOG.md) under **Unreleased**.
+4. Commit using [Conventional Commits](https://www.conventionalcommits.org/) and open a pull request.
 
 ## License
 
@@ -451,4 +304,3 @@ Released under the [MIT License](LICENSE).
 <p align="center">
   Made with ❤️ by <a href="https://github.com/kaikdandrade">Kaik D' Andrade</a> · If this project helps you, consider giving it a ⭐
 </p>
-# language-react
