@@ -1,0 +1,30 @@
+/** Page sections, used by the sidebar. `key` is the translation of the title. */
+export const TOC = [
+    { id: 'demo', key: 'demo/title' },
+    { id: 'why', key: 'why/title' },
+    { id: 'features', key: 'features/title' },
+    { id: 'installation', key: 'install/title' },
+    { id: 'quick-start', key: 'quick/title' },
+    { id: 'structure', key: 'structure/title' },
+    { id: 'dictionary', key: 'dict/title' },
+    { id: 'configuration', key: 'config/title' },
+    {
+        id: 'guides',
+        key: 'guides/title',
+        children: [
+            { id: 'namespaces', key: 'guides/namespaces/title' },
+            { id: 'interpolation', key: 'guides/interp/title' },
+            { id: 'pluralization', key: 'guides/plural/title' },
+            { id: 'trans', key: 'guides/trans/title' },
+            { id: 'selector', key: 'guides/selector/title' },
+            { id: 'lazy-loading', key: 'guides/lazy/title' },
+            { id: 'formatting', key: 'guides/format/title' },
+            { id: 'outside', key: 'guides/outside/title' },
+        ],
+    },
+    { id: 'api', key: 'api/title' },
+    { id: 'typescript', key: 'ts/title' },
+    { id: 'security', key: 'security/title' },
+    { id: 'contributing', key: 'contributing/title' },
+    { id: 'license', key: 'license/title' },
+];
