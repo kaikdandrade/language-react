@@ -1,0 +1,54 @@
+{
+  "name": "language-react",
+  "version": "1.0.0",
+  "description": "Lightweight i18n for React: a provider, one hook and <Trans>, with plurals, fallback, lazy loading and Intl formatting.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "index.d.ts"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "react",
+    "i18n",
+    "internationalization",
+    "localization",
+    "l10n",
+    "translation",
+    "react-hooks",
+    "pluralization",
+    "intl"
+  ],
+  "author": "Kaik D' Andrade",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaikdandrade/language-react.git"
+  },
+  "homepage": "https://github.com/kaikdandrade/language-react#readme",
+  "bugs": {
+    "url": "https://github.com/kaikdandrade/language-react/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
