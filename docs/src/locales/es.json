@@ -1,0 +1,186 @@
+{
+  "lang": "es-ES",
+  "meta": { "title": "LanguageReact — i18n ligero para React" },
+  "common": { "copy": "Copiar", "copied": "¡Copiado!" },
+  "nav": {
+    "quick-start": "Empezar",
+    "guides": "Guías",
+    "api": "API",
+    "language": "Elige un idioma",
+    "contents": "En esta página"
+  },
+  "hero": {
+    "badge": "v{version} · disponible en npm",
+    "tagline": "i18n ligero para React.",
+    "subtitle": "Un provider, un hook y un componente <code><Trans></code>. Plurales, idioma de respaldo, carga bajo demanda y formato con <code>Intl</code>, sin dependencias además de React.",
+    "getStarted": "Empezar",
+    "github": "Ver en GitHub"
+  },
+  "demo": {
+    "title": "Demo en vivo",
+    "intro": "Esta página es una app React traducida por LanguageReact. Elige un idioma arriba y mira cómo cambia todo, incluidas estas tarjetas.",
+    "nameLabel": "Interpolación",
+    "namePlaceholder": "Escribe tu nombre",
+    "guest": "invitado",
+    "welcome": "¡Bienvenido, {name}! 👋",
+    "itemsLabel": "Pluralización",
+    "add": "Añadir artículo",
+    "remove": "Quitar artículo",
+    "items": { "zero": "Tu carrito está vacío", "one": "{count} artículo en tu carrito", "other": "{count} artículos en tu carrito" },
+    "formattingLabel": "Formato",
+    "number": "Número",
+    "currency": "Moneda",
+    "date": "Fecha",
+    "eventLabel": "Eventos y texto enriquecido",
+    "eventNone": "Cambia el idioma para ver el evento <code>onChange</code>.",
+    "event": "Cambió de <code>{previous}</code> a <code>{language}</code> ({locale}).",
+    "rich": "Esta frase tiene <b>texto en negrita</b>, <code>código</code> y un <npm>enlace</npm>, todo renderizado por <code><Trans></code>."
+  },
+  "why": {
+    "title": "¿Por qué LanguageReact?",
+    "intro": "La mayoría de las bibliotecas de i18n son grandes y llenas de opciones. LanguageReact cubre lo que necesitan las apps React con una API pequeña que mantiene los componentes limpios.",
+    "p1": "<b>Poco que aprender.</b> <code>LanguageProvider</code>, <code>useLanguage()</code> y <code><Trans></code> cubren toda la app.",
+    "p2": "<b>Componentes limpios.</b> Los namespaces mantienen las claves cortas: <code>t('title')</code> en lugar de <code>t('pages/home/hero/title')</code>.",
+    "p3": "<b>Sin HTML en strings.</b> <code><Trans></code> convierte las etiquetas de la traducción en componentes React, así nunca necesitas <code>dangerouslySetInnerHTML</code>.",
+    "p4": "<b>Basado en estándares web.</b> Los plurales y el formato usan las APIs nativas <code>Intl</code>."
+  },
+  "features": {
+    "title": "Características",
+    "provider": { "title": "Provider", "text": "Inicializa el idioma por ti y muestra un fallback mientras carga." },
+    "hook": { "title": "Un solo hook", "text": "<code>useLanguage()</code> te da <code>t</code>, el idioma, los formateadores y el cambio de idioma." },
+    "namespaces": { "title": "Namespaces", "text": "<code>useLanguage('home')</code> hace que todas las claves sean relativas a la pantalla." },
+    "trans": { "title": "Texto enriquecido", "text": "<code><Trans></code> convierte etiquetas en componentes: enlaces, negrita, saltos de línea." },
+    "interp": { "title": "Interpolación", "text": "Inserta valores por nombre o por posición." },
+    "plural": { "title": "Pluralización", "text": "La forma correcta para cada idioma con <code>Intl.PluralRules</code>." },
+    "fallback": { "title": "Idioma de respaldo", "text": "Las claves que faltan vienen de un idioma de respaldo y, al final, muestran la propia clave." },
+    "detect": { "title": "Detección y persistencia", "text": "Usa el idioma del navegador y recuerda la elección del visitante." },
+    "lazy": { "title": "Carga bajo demanda", "text": "Cada idioma puede ser un <code>import()</code> dinámico o una URL de JSON." },
+    "format": { "title": "Formato", "text": "Números, monedas y fechas en el locale activo." },
+    "outside": { "title": "Fuera de componentes", "text": "La misma instancia funciona en servicios, stores y validaciones." },
+    "ts": { "title": "TypeScript", "text": "Tipos incluidos para la clase, el hook y todos los componentes." }
+  },
+  "install": {
+    "title": "Instalación",
+    "text": "Requiere React 18 o superior. Los tipos de TypeScript están incluidos y el paquete no tiene otras dependencias. Míralo en <npm>npm</npm>."
+  },
+  "quick": {
+    "title": "Inicio rápido",
+    "step1": "<b>1. Crea la instancia</b> con tus idiomas. Incluye el principal en el bundle y carga los demás bajo demanda:",
+    "step2": "<b>2. Envuelve tu app</b> con <code>LanguageProvider</code>:",
+    "step3": "<b>3. Usa el hook</b> en cualquier componente, con el namespace de la pantalla:",
+    "outro": "El provider llama a <code>init()</code> por ti: usa el idioma guardado, luego el del navegador, luego <code>defaultLanguage</code> y, por último, el primero. Los componentes se vuelven a renderizar cuando cambia el idioma, y <code>html lang</code> se mantiene sincronizado."
+  },
+  "structure": {
+    "title": "Estructura recomendada",
+    "p1": "Mantén un archivo JSON por idioma y una clave principal por pantalla o funcionalidad:",
+    "p2": "Cada clave principal se convierte en el namespace de su componente, así los componentes solo ven claves cortas."
+  },
+  "dict": {
+    "title": "El diccionario",
+    "p1": "Cada idioma es un objeto con un <code>lang</code> obligatorio (su locale, usado en <code>html lang</code>, los plurales y el formato) y cualquier clave anidada:",
+    "p2": "Un idioma también puede ser una URL de JSON (<code>'/locales/es.json'</code>) o una función de carga (<code>() => import('./es.json')</code>)."
+  },
+  "config": {
+    "title": "Configuración",
+    "fallbackLanguage": "Idioma consultado cuando falta una clave en el idioma activo.",
+    "defaultLanguage": "Usado por <code>init()</code> cuando nada más coincide. Por defecto: el primer idioma.",
+    "detectLanguage": "<code>init()</code> prueba el idioma del navegador.",
+    "persist": "Guarda la elección en <code>localStorage</code>. <code>true</code> usa la clave <code>'language-react'</code>; un string define la clave.",
+    "separator": "Separador de claves. Usa <code>'.'</code> si prefieres <code>home.title</code>.",
+    "missing": "Una clave que falta devuelve la propia clave y muestra un único aviso, así es fácil de encontrar y nunca rompe la pantalla."
+  },
+  "table": {
+    "option": "Opción",
+    "type": "Tipo",
+    "default": "Por defecto",
+    "description": "Descripción",
+    "export": "Export",
+    "member": "Miembro",
+    "returns": "Devuelve"
+  },
+  "guides": {
+    "title": "Guías",
+    "namespaces": {
+      "title": "Namespaces",
+      "p1": "Pasa la clave de la pantalla a <code>useLanguage()</code> y las claves se vuelven relativas a ella. Sin namespace, usa las claves completas."
+    },
+    "interp": {
+      "title": "Interpolación",
+      "p1": "Usa marcadores <code>{name}</code> y pasa un objeto (por nombre) o un array (por posición):",
+      "p2": "Los valores se insertan como texto plano, y React los escapa al renderizar."
+    },
+    "plural": {
+      "title": "Pluralización",
+      "p1": "Usa un objeto con las <plurals>categorías de plural</plurals> (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>) y pasa <code>count</code>. Los idiomas con reglas complejas funcionan sin esfuerzo. <code>zero</code> es opcional."
+    },
+    "trans": {
+      "title": "Texto enriquecido con <Trans>",
+      "p1": "Escribe etiquetas en la traducción y asocia cada una a un componente:",
+      "li1": "Las etiquetas pueden anidarse, y se admiten etiquetas que se cierran solas, como <code>br</code>.",
+      "li2": "Las etiquetas sin componente solo renderizan su contenido.",
+      "li3": "Los valores se insertan después de leer las etiquetas, así lo que escribe el usuario nunca crea etiquetas. Los valores también pueden ser elementos React.",
+      "li4": "Los componentes usados en toda la app se pueden definir una vez en el provider:"
+    },
+    "selector": {
+      "title": "Selector de idioma",
+      "p1": "Un selector completo en pocas líneas. El de arriba de esta página funciona igual:"
+    },
+    "lazy": {
+      "title": "Carga de idiomas bajo demanda",
+      "p1": "Un idioma puede ser una función de carga (el bundler crea un archivo aparte) o una URL de JSON:",
+      "note": "<code>setLanguage()</code> carga el idioma (y el de respaldo) antes de cambiar. La pantalla sigue en el idioma actual hasta que el nuevo esté listo; los idiomas ya cargados cambian al instante."
+    },
+    "format": {
+      "title": "Formato de números, monedas y fechas",
+      "p1": "El formato usa el <code>lang</code> del idioma activo y acepta las opciones estándar de <code>Intl</code>:"
+    },
+    "outside": {
+      "title": "Fuera de componentes",
+      "p1": "La instancia funciona en cualquier lugar: servicios, stores, mensajes de validación. Usa <code>onChange()</code> para reaccionar a los cambios:"
+    }
+  },
+  "api": {
+    "title": "Referencia de la API",
+    "reactTitle": "Componentes y hooks",
+    "classTitle": "Clase LanguageReact",
+    "provider": "Proporciona la instancia, llama a <code>init()</code> cuando no hay idioma activo y renderiza el <code>fallback</code> hasta que el primer idioma esté listo.",
+    "useLanguage": "Devuelve <code>t</code>, <code>language</code>, <code>locale</code>, <code>languages</code>, <code>setLanguage</code>, los formateadores e <code>i18n</code>. Se vuelve a renderizar en cada cambio de idioma.",
+    "trans": "Traducción con etiquetas asociadas a componentes. <code>k</code> es la clave completa.",
+    "constructor": "Crea una instancia. Lanza un error si falta <code>languages</code>.",
+    "init": "Activa el idioma inicial (guardado → navegador → por defecto → primero).",
+    "setLanguage": "Carga (si hace falta) y activa un idioma.",
+    "addLanguage": "Añade o reemplaza un idioma: objeto, URL o función de carga.",
+    "t": "Texto traducido. <code>count</code> elige el plural.",
+    "detectLanguage": "Idioma que coincide con el navegador (o con la lista dada).",
+    "onChange": "Llama al callback con <code>language</code>, <code>previous</code> y <code>locale</code> en cada cambio. Devuelve una función para cancelar.",
+    "format": "Formato con <code>Intl</code> en el locale activo.",
+    "hasLanguage": "Si el idioma existe en el diccionario.",
+    "state": "Código activo (<code>'en'</code>), locale activo (<code>'en-US'</code>) y todos los códigos.",
+    "version": "Versión de la biblioteca."
+  },
+  "ts": {
+    "title": "TypeScript",
+    "p1": "Los tipos están incluidos: la clase, la configuración, las props del provider y de <code><Trans></code> y el resultado del hook."
+  },
+  "security": {
+    "title": "Seguridad",
+    "s1": "<code>t()</code> devuelve texto plano y React lo escapa, así las traducciones y los valores nunca inyectan HTML.",
+    "s2": "<code><Trans></code> solo convierte etiquetas en los componentes que pasas. Los valores se insertan después de leer las etiquetas y no pueden crear etiquetas."
+  },
+  "contributing": {
+    "title": "Contribuir",
+    "p1": "¡Las contribuciones son bienvenidas! Reportes de errores, ideas, traducciones de esta documentación y pull requests ayudan.",
+    "c1": "Haz un fork del <github>repositorio</github> y crea una rama: <code>git checkout -b feature/mi-feature</code>.",
+    "c2": "Ejecuta <code>npm install</code> y <code>npm test</code> (Node.js 18+).",
+    "c3": "Actualiza el <changelog>CHANGELOG</changelog> en <b>Unreleased</b>.",
+    "c4": "Haz commits con <commits>Conventional Commits</commits> y abre un pull request."
+  },
+  "license": {
+    "title": "Licencia",
+    "p1": "Publicado bajo la <license>Licencia MIT</license>. Las versiones siguen el <semver>Versionado Semántico</semver>."
+  },
+  "footer": {
+    "madeBy": "Hecho con ❤️ por <author>Kaik D' Andrade</author> · Si este proyecto te ayuda, considera darle una ⭐ en <github>GitHub</github>",
+    "translated": "Esta página está traducida con el propio LanguageReact."
+  }
+}
